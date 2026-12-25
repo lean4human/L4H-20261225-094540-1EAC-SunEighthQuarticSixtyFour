@@ -9,5 +9,33 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261225-094540-1EAC-SunEighthQuarticSixtyFour",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "e02f529f8208fc342a83947ba7988a5558687c1c8e215d7e3b29c7ddbab4e71c",
+      "source": {
+        "revision": "353f20309cac4a32410cc80c430e587d55ccc906",
+        "path": "README.md",
+        "sha256": "5264abeea4ac6c6931efeb5eff270c79067c6e5acf0e8571927c787cef2e22dd",
+        "authors": [
+          "Zhi-Wei Sun"
+        ],
+        "locator": "Zhi-Wei Sun, OEIS A349957, revision seventeen, line eight, Conjecture two, first part.",
+        "prior_credit": "Zhi-Wei Sun posed these cases in the comments to his sequence on sums of mixed powers. His revision history records the choices of coefficients."
+      },
+      "reading": {
+        "en": {
+          "statement": "Take any $a\\in\\{1,3\\}$. For every nonnegative integer $n$, are there nonnegative integers $x,y,z,w$ satisfying\n$$n=ax^8+y^2+\\frac{7z^4+w^2}{64}\\,?$$",
+          "title": "Eighth and fourth powers with a denominator of sixty-four",
+          "value": "Both weights must give every nonnegative integer with the same denominator."
+        },
+        "zh": {
+          "statement": "任取 $a\\in\\{1,3\\}$。对每个非负整数 $n$，是否都存在非负整数 $x,y,z,w$ 满足\n$$n=ax^8+y^2+\\frac{7z^4+w^2}{64}\\,?$$",
+          "title": "分母为六十四的八次幂与四次幂表示问题",
+          "value": "固定分母后，两种权重都要能表示每个非负整数。"
+        }
+      }
+    }
+  }
 }
