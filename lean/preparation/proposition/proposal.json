@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "each n = 0,1,2,...",
+      "id": "inputs",
+      "lean_fragment": "∀ n : Nat",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "x,y,z,w nonnegative integers",
+      "id": "witness",
+      "lean_fragment": "∃ x y z w : Nat",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a is 1 or 3",
+      "id": "choices",
+      "lean_fragment": "∀ a : Nat, a ∈ ([1, 3] : List Nat)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a*x^8 + y^2 + (7*z^4 + w^2)/64",
+      "id": "identity",
+      "lean_fragment": "64 * n = 64 * (a * x ^ 8 + y ^ 2) + 7 * z ^ 4 + w ^ 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-353f20309cac4a32410cc80c430e587d55ccc906",
+  "reading": {
+    "en": {
+      "contribution": "Both weights must give every nonnegative integer with the same denominator.",
+      "credit": "Zhi-Wei Sun posed these cases in the comments to his sequence on sums of mixed powers. His revision history records the choices of coefficients.",
+      "motivation": "The denominator is a power of two and restricts the last two coordinates.",
+      "statement": "Take any $a\\in\\{1,3\\}$. For every nonnegative integer $n$, are there nonnegative integers $x,y,z,w$ satisfying\n$$n=ax^8+y^2+\\frac{7z^4+w^2}{64}\\,?$$",
+      "title": "Eighth and fourth powers with a denominator of sixty-four"
+    },
+    "zh": {
+      "contribution": "固定分母后，两种权重都要能表示每个非负整数。",
+      "credit": "孙智伟在混合幂表示数列的评论中提出这些情形，修订记录保留了各组系数。",
+      "motivation": "分母是二的幂，对末两个变量有整除限制。",
+      "statement": "任取 $a\\in\\{1,3\\}$。对每个非负整数 $n$，是否都存在非负整数 $x,y,z,w$ 满足\n$$n=ax^8+y^2+\\frac{7z^4+w^2}{64}\\,?$$",
+      "title": "分母为六十四的八次幂与四次幂表示问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261225-094540-1EAC-SunEighthQuarticSixtyFour",
+  "review_scope": {
+    "boundary_cases": "This includes zero and has no cutoff. The last coordinate can be any nonnegative integer.",
+    "correspondence": {
+      "conclusion": "Four nonnegative integers realize this value for the chosen form.",
+      "correspondence": "Multiplication by the specified positive denominator enforces exact division. Membership selects one allowed coefficient or ordered triple. The witnesses can depend on this choice and the input.",
+      "definitions": "The input and all four variables are nonnegative integers. Each listed form has positive integer weights and denominator.",
+      "hypotheses": "An explicitly listed form and any nonnegative integer.",
+      "reviewer": "site-review--nKn-dBY49m2A40XCVfk0XdXWu3fZFWIIWC8esPtoj0",
+      "scope": "This includes zero and has no cutoff. The last coordinate can be any nonnegative integer.",
+      "source_statement": "Take any $a\\in\\{1,3\\}$. For every nonnegative integer $n$, are there nonnegative integers $x,y,z,w$ satisfying\n$$n=ax^8+y^2+\\frac{7z^4+w^2}{64}\\,?$$"
+    },
+    "dependencies": "Natural number arithmetic, powers, ordered tuples and lists.",
+    "domains": "The input and all four variables are nonnegative integers. Each listed form has positive integer weights and denominator.",
+    "nonvacuity": "Four zeros represent zero under every coefficient choice.",
+    "preparer": "site-publication-353f20309cac4a32410cc80c430e587d55ccc906",
+    "reviewer": "site-review--nKn-dBY49m2A40XCVfk0XdXWu3fZFWIIWC8esPtoj0",
+    "source_sha256": "5264abeea4ac6c6931efeb5eff270c79067c6e5acf0e8571927c787cef2e22dd",
+    "target_digest": "e02f529f8208fc342a83947ba7988a5558687c1c8e215d7e3b29c7ddbab4e71c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zhi-Wei Sun"
+    ],
+    "locator": "Zhi-Wei Sun, OEIS A349957, revision seventeen, line eight, Conjecture two, first part.",
+    "path": "README.md",
+    "prior_credit": "Zhi-Wei Sun posed these cases in the comments to his sequence on sums of mixed powers. His revision history records the choices of coefficients.",
+    "revision": "353f20309cac4a32410cc80c430e587d55ccc906",
+    "sha256": "5264abeea4ac6c6931efeb5eff270c79067c6e5acf0e8571927c787cef2e22dd"
+  },
+  "source_digest": "5264abeea4ac6c6931efeb5eff270c79067c6e5acf0e8571927c787cef2e22dd",
+  "sources": {
+    "README.md": {
+      "sha256": "5264abeea4ac6c6931efeb5eff270c79067c6e5acf0e8571927c787cef2e22dd"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Init\n\ndef wishpool_target_prop : Prop :=\n  ∀ a : Nat, a ∈ ([1, 3] : List Nat) →\n    ∀ n : Nat, ∃ x y z w : Nat,\n      64 * n = 64 * (a * x ^ 8 + y ^ 2) + 7 * z ^ 4 + w ^ 2\n",
+    "state": "preparing",
+    "target_digest": "e02f529f8208fc342a83947ba7988a5558687c1c8e215d7e3b29c7ddbab4e71c"
+  },
+  "target_id": "proposition"
+}
